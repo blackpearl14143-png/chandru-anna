@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>For My Anna ❤️</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=DM+Sans:wght@400;500;600;700&family=Parisienne&display=swap');
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden}
+body{font-family:"DM Sans",sans-serif;color:#49384d}
+.page{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:28px 20px;opacity:0;visibility:hidden;transform:translateY(20px);transition:.75s ease;overflow:auto}
+.page.show{opacity:1;visibility:visible;transform:none}
+.bg{background:
+radial-gradient(circle at 8% 12%,#ff9fbe55 0 10%,transparent 30%),
+radial-gradient(circle at 92% 10%,#ffd86a55 0 9%,transparent 30%),
+radial-gradient(circle at 8% 90%,#68dfcf55 0 11%,transparent 30%),
+radial-gradient(circle at 94% 88%,#9a82ff55 0 10%,transparent 30%),
+linear-gradient(135deg,#fff9fc,#fffef1 45%,#f0fffb 72%,#f5f0ff);
+}
+.content{width:min(720px,100%);text-align:center;position:relative;z-index:2}
+.small{font-size:10px;letter-spacing:4px;font-weight:700;color:#816c84;text-transform:uppercase}
+.heartrow{font-size:24px;letter-spacing:12px;margin:20px 0 28px}
+.title{font-family:"Cormorant Garamond",serif;font-size:clamp(58px,16vw,105px);line-height:.86;margin:0;color:#5b3b63;font-weight:600}
+.title span{display:block;font-style:italic;font-size:.92em;background:linear-gradient(90deg,#ed4d91,#9b5de5,#3bbdc0);-webkit-background-clip:text;color:transparent}
+.subtitle{font-family:"Cormorant Garamond",serif;font-size:clamp(25px,6vw,38px);line-height:1.15;margin:34px auto 12px;color:#624a67;font-style:italic}
+.note{font-size:15px;line-height:1.7;color:#756779;margin:0 auto 28px}
+.btn{border:0;border-radius:999px;padding:15px 25px;color:#fff;font-weight:700;font-size:14px;background:linear-gradient(90deg,#ef5797,#9a63e8,#3cc7c0);box-shadow:0 12px 30px #8a5cb540;cursor:pointer}
+.progress{position:fixed;left:24px;right:24px;bottom:12px;height:3px;background:#ffffff99;border-radius:9px;z-index:50}.progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,#ef5797,#ffd45b,#43cfc1,#8d6bea);border-radius:9px;transition:.6s}
+.music{display:none;position:fixed;right:16px;top:16px;z-index:60;border:0;background:#fff;padding:10px;border-radius:50%;box-shadow:0 8px 25px #62436325}
+.music.on{display:block}
+
+/* gift */
+.card{background:#ffffffd9;border:1px solid #fff;border-radius:34px;padding:34px 22px;box-shadow:0 22px 65px #76527320}
+.gift{width:190px;height:170px;margin:5px auto 18px;position:relative;cursor:pointer}
+.box{position:absolute;left:18px;bottom:10px;width:154px;height:105px;border-radius:12px;background:linear-gradient(135deg,#ff669f,#bd63df);box-shadow:0 18px 35px #bd63df35}
+.lid{position:absolute;left:10px;top:36px;width:170px;height:38px;border-radius:11px;background:linear-gradient(90deg,#ff5c9b,#ffbf5a,#58d1bd);z-index:4;transition:.6s}
+.ribbonV{position:absolute;left:84px;bottom:10px;width:22px;height:105px;background:#ffe99b;z-index:5}
+.ribbonH{position:absolute;left:18px;bottom:58px;width:154px;height:18px;background:#ffe99b;z-index:5}
+.bow{position:absolute;top:3px;left:62px;font-size:55px;z-index:6;filter:drop-shadow(0 5px 5px #7d386544)}
+.gift.open .lid{transform:translateY(-68px) rotate(-3deg)}.gift.open .bow{transform:translateY(-68px);transition:.6s}
+.card h2{font-family:"Cormorant Garamond";font-size:50px;margin:4px 0;color:#65456a}
+.card p{font-size:17px;line-height:1.6;color:#6d5b70}
+
+/* photo */
+.photo{background:linear-gradient(135deg,#fff0f7,#fff8dd,#eafff9,#f2edff)}
+.photoFrame{width:min(410px,84vw);height:min(520px,62vh);margin:0 auto 18px;border:8px solid #fff;border-radius:30px;overflow:hidden;box-shadow:0 22px 55px #66436625}
+.photoFrame img{width:100%;height:100%;object-fit:cover}
+.photo h2{font-family:"Cormorant Garamond";font-size:36px;font-style:italic;margin:10px;color:#6a416b}
+
+/* emotional */
+.emotion{background:linear-gradient(135deg,#fff4fa,#fffbea,#edfffb,#f2efff)}
+.emotion .line{font-family:"Cormorant Garamond";font-style:italic;font-weight:600;font-size:clamp(39px,10vw,72px);line-height:1.03;color:#5a3d61;margin:22px auto}
+.emotion .answer{font-family:"Cormorant Garamond";font-style:italic;font-size:clamp(45px,12vw,82px);line-height:.98;color:#d34b91;margin:15px auto 24px}
+.divider{width:150px;height:5px;border-radius:9px;margin:20px auto;background:linear-gradient(90deg,#f05b98,#ffd45c,#45cbbd,#8c6ae9)}
+
+/* letter */
+.letter{background:linear-gradient(135deg,#fff5fa,#fffbe7,#edfffa,#f1eeff)}
+.paper{background:#fffdfa;border:1px solid #f1dce8;border-radius:22px;padding:30px 24px;box-shadow:0 20px 55px #70476e1f}
+.paper h2{font-family:"Parisienne",cursive;font-size:55px;color:#d34d91;margin:0 0 12px}
+.paper p{font-family:"Cormorant Garamond";font-size:23px;line-height:1.45;margin:12px 0;color:#58475b}
+.paper .special{color:#d34d91;font-style:italic;font-size:29px}
+
+/* birthday */
+.birthday{background:linear-gradient(135deg,#ffdce9,#fff0ad 35%,#c8f4e8 68%,#dcd4ff);position:relative}
+.birthday:before{content:"";position:absolute;inset:0;background:radial-gradient(circle,#fff8 0 5%,transparent 6%) 0 0/85px 85px;opacity:.35}
+.bdaySmall{color:#765274}
+.bdayTitle{font-family:"Cormorant Garamond";font-size:clamp(65px,18vw,125px);line-height:.72;color:#b53e82;font-style:italic;font-weight:600;margin:22px 0}
+.name{font-family:"Parisienne";font-size:clamp(47px,12vw,78px);color:#684574}
+.wish{background:#ffffffea;border-radius:28px;padding:22px 20px;margin:20px auto;max-width:650px;box-shadow:0 18px 50px #7652731f}
+.wish strong{font-family:"Cormorant Garamond";font-size:27px;color:#c44283;font-style:italic}
+.wish p{font-size:16px;line-height:1.65;margin:8px 0;color:#584b5a}
+
+/* final */
+.final{background:linear-gradient(135deg,#fff0f7,#fffbe0,#e8fff9,#eee9ff)}
+.final h2{font-family:"Cormorant Garamond";font-size:clamp(45px,11vw,80px);line-height:1.03;color:#5a3d61;font-style:italic}
+.sign{font-family:"Parisienne";font-size:55px;color:#d34d91;margin:20px}
+</style>
+</head>
+<body>
+<section class="page bg show" id="p1">
+<div class="content">
+<div class="small">a little birthday world • made with love</div>
+<div class="heartrow">❤️ 💛 💚 💙 💜</div>
+<h1 class="title">Happy Birthday,<span>Chandru Anna</span></h1>
+<div class="subtitle">I made something small…<br>but every little part of it is from my heart.</div>
+<p class="note">So don't rush. Just stay with me till the end. ❤️</p>
+<button class="btn" onclick="start()">Start your little surprise ✨</button>
+</div>
+</section>
+
+<section class="page bg" id="p2">
+<div class="content card">
+<div class="small">there's something waiting inside</div>
+<div class="gift" id="gift" onclick="openGift()"><div class="bow">🎀</div><div class="box"></div><div class="ribbonV"></div><div class="ribbonH"></div><div class="lid"></div></div>
+<h2>A little gift…</h2>
+<p>Not something wrapped in paper.<br>Something I made only for you.</p>
+<button class="btn" onclick="openGift()">Open it ❤️</button>
+</div>
+</section>
+
+<section class="page photo" id="p3">
+<div class="content">
+<div class="small">somewhere between a song and a memory</div>
+<div class="photoFrame"><img src="brother_sister.jpg"></div>
+<h2>“Iru uyir ondru serndhu…” ❤️</h2>
+<button class="btn" onclick="go(4)">There's something I want to tell you →</button>
+</div>
+</section>
+
+<section class="page emotion" id="p4">
+<div class="content">
+<div class="small">the words I never forgot</div>
+<div class="line">You once told me…<br>“In my next life,<br>I want you to be my child.”</div>
+<div class="divider"></div>
+<p style="font-size:18px;color:#6c5a6e">Anna… if I get to choose something in my next life,</p>
+<div class="answer">I want to be<br>your child. ❤️</div>
+<button class="btn" onclick="go(5)">Read what is in my heart →</button>
+</div>
+</section>
+
+<section class="page letter" id="p5">
+<div class="content">
+<div class="paper">
+<h2>Anna…</h2>
+<p>I don't think you know how deeply those words stayed with me.</p>
+<p>And if another life is ever given to us…</p>
+<p class="special">I want to be your child.<br>I want to find you again.<br>I want to call you Anna again. ❤️</p>
+<p>Maybe some bonds are so special that even one lifetime doesn't feel enough.</p>
+</div>
+<br><button class="btn" onclick="go(6)">A few more little things… 💕</button>
+</div>
+</section>
+
+<section class="page bg" id="p6">
+<div class="content">
+<div class="small">tap each heart</div>
+<h2 style="font-family:'Cormorant Garamond';font-size:48px;color:#684574">Things I would never want you to forget</h2>
+<div style="display:flex;flex-wrap:wrap;justify-content:center;gap:14px;margin:25px 0">
+<button class="btn" onclick="this.innerText='❤️ You are very special to me.'">❤️</button>
+<button class="btn" onclick="this.innerText='💛 Your words stay with me.'">💛</button>
+<button class="btn" onclick="this.innerText='💚 I will always cheer for you.'">💚</button>
+<button class="btn" onclick="this.innerText='💙 I will always call you Anna.'">💙</button>
+<button class="btn" onclick="this.innerText='💜 You have a place in my heart.'">💜</button>
+</div>
+<button class="btn" onclick="go(7)">Your birthday wish 🎂</button>
+</div>
+</section>
+
+<section class="page birthday" id="p7">
+<div class="content">
+<div class="small bdaySmall">today is yours ✨</div>
+<div style="font-size:30px">🎂 🎈 ✨</div>
+<div class="bdayTitle">Happy Birthday</div>
+<div class="name">Chandru Anna ❤️</div>
+<div class="wish">
+<strong>May your smile always stay this beautiful.</strong>
+<p>May life give you countless reasons to smile, dreams that come true one by one, and beautiful moments that stay in your heart.</p>
+<strong>And whenever life feels heavy…</strong>
+<p>remember that somewhere, your little sister is always cheering for you. 💕</p>
+</div>
+<button class="btn" onclick="go(8)">One last thing… 💌</button>
+</div>
+</section>
+
+<section class="page final" id="p8">
+<div class="content">
+<div class="heartrow">❤️ 💛 💚 💙 💜</div>
+<div class="small">from your little sister</div>
+<h2>I couldn't give you something bought from a shop…<br>so I made you a little piece of my heart.</h2>
+<div class="sign">Happy Birthday, Anna ❤️</div>
+<p style="font-family:'Cormorant Garamond';font-size:23px">Always your little sister.</p>
+<button class="btn" onclick="location.reload()">Read it again ↻</button>
+</div>
+</section>
+
+<button class="music" id="music" onclick="toggleMusic()">🎶</button>
+<div class="progress"><i id="bar"></i></div>
+<audio id="audio" loop preload="auto"><source src="Aariro.mp3"
+    type="audio/mpeg">
+    </audio>
+
+<script>
+let n=1;
+const audio=document.getElementById('audio');
+function go(x){document.getElementById('p'+n).classList.remove('show');n=x;document.getElementById('p'+n).classList.add('show');document.getElementById('bar').style.width=(n/8*100)+'%'}
+function start(){audio.volume=1.0;audio.play().then(function(){document.getElementById('music').classList.add('on');}).catch(function(error){console.log("Audio error:",error);
+alert("Tap the button to play the song.");});go(2);}
+function openGift(){document.getElementById('gift').classList.add('open');setTimeout(()=>go(3),650)}
+function toggleMusic(){if(audio.paused){audio.play();document.getElementById('music').textContent='🎶'}else{audio.pause();document.getElementById('music').textContent='🔇'}}
+</script>
+</body>
+</html>
